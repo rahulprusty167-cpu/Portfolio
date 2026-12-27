@@ -247,6 +247,71 @@ button {
   line-height: 1;
 }
 
+.menu-label-mobile,
+.subpage-label-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .menu-label-desktop,
+  .subpage-label-desktop {
+    display: none;
+  }
+
+  .menu-label-mobile,
+  .subpage-label-mobile {
+    display: inline;
+  }
+
+  /* Mobile Home view: single screen with NO scrolling sections and NO scroll string */
+  body.view-home .sections-stage,
+  body.view-home .site-footer,
+  .scroll-string-layer {
+    display: none !important;
+  }
+
+  body.view-home .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 5.1rem 0 2.5rem;
+  }
+
+  body.view-home .hero::after {
+    display: none;
+  }
+
+  body.view-home .hero-eyebrow {
+    font-size: 0.78rem;
+    margin-bottom: 0.65rem;
+  }
+
+  body.view-home .hero-title {
+    font-size: clamp(2.1rem, 9.5vw, 2.7rem);
+    margin-bottom: 0.55rem;
+  }
+
+  body.view-home .hero-typing-row {
+    font-size: 1.15rem;
+    margin-bottom: 0.9rem;
+  }
+
+  body.view-home .hero-lead {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin-bottom: 1.45rem;
+  }
+
+  body.view-home .hero-actions {
+    gap: 0.7rem;
+  }
+
+  body.view-home .btn {
+    padding: 0.7rem 1.18rem;
+    font-size: 0.9rem;
+  }
+}
+
 .menu-trigger:hover,
 .menu-trigger:focus-visible {
   transform: translateY(-2px);

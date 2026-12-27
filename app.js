@@ -13,6 +13,7 @@
   const ROUTES = ["home", "about", "skills", "resume", "projects", "contact"];
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const darkModeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const mobileQuery = window.matchMedia("(max-width: 767px)");
 
   /* ---------- Small DOM helper ---------- */
   function el(tag, attrs, children) {
@@ -526,9 +527,28 @@
     });
   });
 
-  // Hero "Contact me" smooth-scrolls to Contact on the full Home page
+  // Sync menu button accessible label for mobile ("More information") vs desktop ("Menu")
+  function syncMenuButtonLabel() {
+    menuOpenBtn.setAttribute(
+      "aria-label",
+      mobileQuery.matches ? "Open more information menu" : "Open navigation menu"
+    );
+  }
+  syncMenuButtonLabel();
+  mobileQuery.addEventListener("change", () => {
+    syncMenuButtonLabel();
+    if (!mobileQuery.matches && document.body.classList.contains("view-home")) {
+      requestAnimationFrame(() => scrollString.rebuild());
+    }
+  });
+
+  // Hero "Contact me": smooth-scroll on desktop Home; open Contact page on mobile (no scroll)
   document.getElementById("hero-contact-btn").addEventListener("click", (e) => {
     e.preventDefault();
+    if (mobileQuery.matches) {
+      window.location.hash = "#contact";
+      return;
+    }
     const contactEl = document.getElementById("section-contact");
     if (document.body.classList.contains("view-home") && contactEl) {
       contactEl.scrollIntoView({
@@ -780,7 +800,7 @@
     }
 
     function onScroll() {
-      if (!document.body.classList.contains("view-home") || reducedMotionQuery.matches) return;
+      if (mobileQuery.matches || !document.body.classList.contains("view-home") || reducedMotionQuery.matches) return;
       targetProgress = computeTargetProgress();
       if (!rafId) {
         rafId = requestAnimationFrame(tick);
@@ -788,7 +808,7 @@
     }
 
     function rebuild() {
-      if (!document.body.classList.contains("view-home")) return;
+      if (mobileQuery.matches || !document.body.classList.contains("view-home")) return;
       const w = Math.max(300, stage.clientWidth);
       const h = Math.max(600, stage.scrollHeight);
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
