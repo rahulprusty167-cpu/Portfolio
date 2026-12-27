@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
       "model builder",
     ],
     heroLead:
-      "I clean the data, train and compare models, and use SHAP to show why a model decides what it does.",
+      "Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning, seeking an opportunity to develop professional skills and gain practical corporate experience. Experienced in building machine learning projects and web applications, collaborating on academic projects and coordinating team activities. Adaptable, responsible and eager to learn new skills and contribute to organizational growth.",
 
     email: "rahulprusty167@gmail.com",
     linkedinUrl: "https://www.linkedin.com/in/rahul-prusty-9b10332a8",

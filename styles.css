@@ -730,10 +730,10 @@ body.view-subpage .subpage-home-link {
 }
 
 .hero-lead {
-  max-width: 540px;
-  font-size: clamp(1rem, 1.65vw, 1.12rem);
+  max-width: 610px;
+  font-size: clamp(0.98rem, 1.45vw, 1.06rem);
   color: #d5dfef;
-  line-height: 1.7;
+  line-height: 1.72;
   margin-bottom: 2rem;
 }
 
