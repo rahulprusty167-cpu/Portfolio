@@ -15,12 +15,13 @@ window.PORTFOLIO_DATA = {
     photoAlt: "Portrait of Rahul Kr Prusty",
 
     typingRoles: [
-      "AI and ML student",
-      "data analyst",
-      "model builder",
+      "AI & ML Engineer",
+      "Data Analyst",
+      "Predictive Systems Builder",
+      "BI & Dashboard Developer",
     ],
     heroLead:
-      "Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning, seeking an opportunity to develop professional skills and gain practical corporate experience. Experienced in building machine learning projects and web applications, collaborating on academic projects and coordinating team activities. Adaptable, responsible and eager to learn new skills and contribute to organizational growth.",
+      "B.Tech CSE (AI & ML) undergraduate building predictive machine learning systems, explainable analytics models, and interactive dashboards. Experienced in Business Analytics (Power BI), time-series forecasting, and deploying end-to-end Python web apps.",
 
     email: "rahulprusty167@gmail.com",
     linkedinUrl: "https://www.linkedin.com/in/rahul-prusty-9b10332a8",
@@ -177,7 +178,15 @@ window.PORTFOLIO_DATA = {
     eyebrow: "Resume",
     heading: "Technical resume & background",
     intro:
-      "One focused resume covering my machine learning projects, data analysis tools, education, and certificates.",
+      "One focused resume covering my machine learning projects, data analysis tools, experience, education, and certificates.",
+    experience: [
+      {
+        period: "Internship",
+        title: "Business Analytics Intern",
+        organization: "",
+        note: "Data analysis, KPI tracking, and interactive dashboarding using Power BI.",
+      },
+    ],
     education: [
       {
         period: "Expected 2027",
@@ -221,30 +230,11 @@ window.PORTFOLIO_DATA = {
     eyebrow: "Projects",
     heading: "Selected work",
     intro:
-      "Click any card to read the full breakdown and tools used. Links appear only where a real repo or live app exists.",
+      "Selected machine learning, forecasting, and analytics work. Click any card for the architecture, tools, and live links.",
     items: [
       {
-        id: "telco-churn",
-        index: "01",
-        tag: "Machine learning & SHAP",
-        status: "",
-        title: "Telco customer churn prediction",
-        summary:
-          "Modelled customer churn patterns, compared Logistic Regression and Random Forest, and explained predictions with SHAP.",
-        description:
-          "Analysed customer data to uncover the patterns behind why telecom subscribers leave. Built and compared Logistic Regression and Random Forest models (and benchmarked against XGBoost in the repository), handled class imbalance during evaluation, and applied SHAP to explain individual and overall predictions so retention actions can be targeted clearly.",
-        tools: ["Python", "Pandas", "NumPy", "SHAP"],
-        featured: true,
-        links: [
-          {
-            label: "GitHub repo",
-            url: "https://github.com/rahulprusty167-cpu/Churn-Project",
-          },
-        ],
-      },
-      {
         id: "substation-load-risk",
-        index: "02",
+        index: "01",
         tag: "Time series & forecasting",
         status: "Ongoing",
         title: "Weather forecasting and substation load risk",
@@ -252,7 +242,7 @@ window.PORTFOLIO_DATA = {
           "Forecasting substation demand from monthly Power System Parameter data and classifying transformer load stress.",
         description:
           "Used monthly Power System Parameter data to study electricity demand patterns, forecast substation load, and classify load stress by comparing predicted demand against transformer capacity. Built out as BengalGrid AI with an interactive web dashboard exploring thermal overload risk across substations.",
-        tools: ["Data Analysis", "Forecasting", "JavaScript", "SHAP"],
+        tools: ["XGBoost", "SHAP", "JavaScript", "Forecasting"],
         featured: true,
         links: [
           {
@@ -267,16 +257,16 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: "heart-disease-app",
-        index: "03",
+        index: "02",
         tag: "Deployed ML app",
         status: "",
         title: "Heart disease prediction app",
         summary:
-          "A Streamlit web app wrapping a trained ML classification model, deployed on Hugging Face Spaces.",
+          "A Streamlit web app wrapping a trained ML classification model, deployed publicly on Hugging Face Spaces.",
         description:
           "Built an end-to-end machine learning web application that takes patient clinical indicators and estimates heart disease risk through a clean Streamlit interface. Deployed publicly on Hugging Face Spaces so anyone can test the model directly in the browser.",
         tools: ["Python", "Scikit-learn", "Streamlit", "Hugging Face Spaces"],
-        featured: false,
+        featured: true,
         links: [
           {
             label: "GitHub repo",
@@ -289,44 +279,35 @@ window.PORTFOLIO_DATA = {
         ],
       },
       {
+        id: "telco-churn",
+        index: "03",
+        tag: "Machine learning & SHAP",
+        status: "",
+        title: "Telco customer churn prediction",
+        summary:
+          "Benchmarked Logistic Regression, Random Forest, and XGBoost with SMOTE (72% churn recall with Random Forest) and SHAP explainability.",
+        description:
+          "Analysed customer data to uncover the patterns behind why telecom subscribers leave. Built and compared Logistic Regression, Random Forest, and XGBoost models, addressed class imbalance with SMOTE (achieving 72% churn recall with Random Forest), and applied SHAP to explain individual and overall predictions so retention actions can be targeted clearly.",
+        tools: ["Python", "Pandas", "SHAP", "SMOTE"],
+        featured: false,
+        links: [
+          {
+            label: "GitHub repo",
+            url: "https://github.com/rahulprusty167-cpu/Churn-Project",
+          },
+        ],
+      },
+      {
         id: "makaut-study-helper",
         index: "04",
-        tag: "Web & database",
-        status: "In progress",
+        tag: "RAG · SQL · Streamlit",
+        status: "",
         title: "MAKAUT study helper",
         summary:
-          "A study website for MAKAUT students, being rebuilt with a SQL database for reliable lookups.",
+          "A study assistant for MAKAUT students combining SQL-backed structured lookups with a Streamlit interface after iterating on an earlier RAG pipeline.",
         description:
-          "A study website designed for MAKAUT students. The first AI-retrieval version ran into retrieval bugs, so it is now being rebuilt cleanly on top of a SQL database to keep answers dependable and easier to organize.",
-        tools: ["SQL", "Web", "Information Organization"],
-        featured: false,
-        links: [],
-      },
-      {
-        id: "b2b-waste-exchange",
-        index: "05",
-        tag: "Hackathon team project",
-        status: "Smart India Hackathon",
-        title: "B2B waste exchange platform",
-        summary:
-          "Smart India Hackathon concept connecting businesses to buy and sell recyclable or reusable waste.",
-        description:
-          "Developed as part of our Smart India Hackathon team project: a marketplace where businesses can buy and sell recyclable or reusable waste instead of discarding it. My contribution focused on research—studying the problem space and understanding what businesses actually need from such an exchange.",
-        tools: ["Market Research", "Business Analysis", "Team Coordination"],
-        featured: false,
-        links: [],
-      },
-      {
-        id: "content-startup",
-        index: "06",
-        tag: "Business & analytics",
-        status: "",
-        title: "Content startup",
-        summary:
-          "Content planning, trend and performance tracking, and creative team coordination for a digital startup.",
-        description:
-          "Contributed to content planning for a digital startup by studying trends, audience interests, and platform algorithms. Tracked views, reach, and engagement to guide decisions, and coordinated the graphic design and video editing team to keep deliverables aligned.",
-        tools: ["Trend Analysis", "Audience Research", "Tracking & Reporting", "Team Coordination"],
+          "Built a study assistant tailored for MAKAUT students to organize and query academic material cleanly. After diagnosing retrieval inconsistencies in an earlier RAG prototype, restructured the lookup layer on top of a SQL database with a Streamlit interface for dependable, faster answers.",
+        tools: ["SQL", "RAG", "Streamlit", "Python"],
         featured: false,
         links: [],
       },

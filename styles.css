@@ -247,71 +247,6 @@ button {
   line-height: 1;
 }
 
-.menu-label-mobile,
-.subpage-label-mobile {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .menu-label-desktop,
-  .subpage-label-desktop {
-    display: none;
-  }
-
-  .menu-label-mobile,
-  .subpage-label-mobile {
-    display: inline;
-  }
-
-  /* Mobile Home view: single screen with NO scrolling sections and NO scroll string */
-  body.view-home .sections-stage,
-  body.view-home .site-footer,
-  .scroll-string-layer {
-    display: none !important;
-  }
-
-  body.view-home .hero {
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    padding: 5.1rem 0 2.5rem;
-  }
-
-  body.view-home .hero::after {
-    display: none;
-  }
-
-  body.view-home .hero-eyebrow {
-    font-size: 0.78rem;
-    margin-bottom: 0.65rem;
-  }
-
-  body.view-home .hero-title {
-    font-size: clamp(2.1rem, 9.5vw, 2.7rem);
-    margin-bottom: 0.55rem;
-  }
-
-  body.view-home .hero-typing-row {
-    font-size: 1.15rem;
-    margin-bottom: 0.9rem;
-  }
-
-  body.view-home .hero-lead {
-    font-size: 0.94rem;
-    line-height: 1.6;
-    margin-bottom: 1.45rem;
-  }
-
-  body.view-home .hero-actions {
-    gap: 0.7rem;
-  }
-
-  body.view-home .btn {
-    padding: 0.7rem 1.18rem;
-    font-size: 0.9rem;
-  }
-}
-
 .menu-trigger:hover,
 .menu-trigger:focus-visible {
   transform: translateY(-2px);
@@ -1268,16 +1203,8 @@ body.view-subpage[data-active="contact"] [data-section="contact"] {
     padding: 1.65rem 1.7rem;
   }
 
-  .project-card[data-index="03"] {
-    grid-column: span 5;
-  }
-
+  .project-card[data-index="03"],
   .project-card[data-index="04"] {
-    grid-column: span 7;
-  }
-
-  .project-card[data-index="05"],
-  .project-card[data-index="06"] {
     grid-column: span 6;
   }
 }
@@ -1340,6 +1267,12 @@ body.view-subpage[data-active="contact"] [data-section="contact"] {
   color: var(--text-secondary);
   line-height: 1.58;
   flex: 1;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
 }
 
 .project-foot {
@@ -1405,9 +1338,15 @@ body.view-subpage[data-active="contact"] [data-section="contact"] {
   gap: 0.85rem;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 680px) {
   .github-repos-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1020px) {
+  .github-repos-list {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 }
 

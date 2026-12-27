@@ -10,10 +10,9 @@
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
-  const ROUTES = ["home", "about", "skills", "resume", "projects", "contact"];
+  const ROUTES = ["home", "projects", "resume", "skills", "about", "contact"];
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const darkModeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  const mobileQuery = window.matchMedia("(max-width: 767px)");
 
   /* ---------- Small DOM helper ---------- */
   function el(tag, attrs, children) {
@@ -71,7 +70,6 @@
     const dlBtn = document.getElementById("hero-download-btn");
     dlBtn.href = profile.resumePdf;
     dlBtn.download = profile.resumeDownloadName;
-    document.getElementById("hero-github-btn").href = profile.githubUrl;
     document.getElementById("footer-copy").textContent = profile.copyright;
 
     // About
@@ -184,6 +182,25 @@
     ]);
 
     const timelineCol = el("div", { className: "resume-timelines" }, [
+      Array.isArray(resume.experience) && resume.experience.length > 0
+        ? el("div", { className: "timeline-block" }, [
+            el("h3", { className: "timeline-heading", text: "Experience" }),
+            el(
+              "ol",
+              { className: "timeline" },
+              resume.experience.map((exp) => {
+                const metaParts = [exp.organization, exp.note].filter(Boolean);
+                return el("li", { className: "timeline-item" }, [
+                  exp.period ? el("p", { className: "timeline-period", text: exp.period }) : null,
+                  el("p", { className: "timeline-title", text: exp.title }),
+                  metaParts.length > 0
+                    ? el("p", { className: "timeline-meta", text: metaParts.join(" · ") })
+                    : null,
+                ]);
+              })
+            ),
+          ])
+        : null,
       el("div", { className: "timeline-block" }, [
         el("h3", { className: "timeline-heading", text: "Education" }),
         el(
@@ -247,6 +264,13 @@
           ]),
           el("span", { className: "project-title", text: proj.title }),
           el("p", { className: "project-summary", text: proj.summary }),
+          Array.isArray(proj.tools) && proj.tools.length > 0
+            ? el(
+                "div",
+                { className: "project-card-tags" },
+                proj.tools.slice(0, 3).map((tool) => el("span", { className: "tag", text: tool }))
+              )
+            : null,
           el("div", { className: "project-foot" }, [
             el("span", { text: "View details +" }),
             hasLinks
@@ -527,40 +551,36 @@
     });
   });
 
-  // Sync menu button accessible label for mobile ("More information") vs desktop ("Menu")
+  // Keep menu button accessible label consistent on desktop and mobile
   function syncMenuButtonLabel() {
-    menuOpenBtn.setAttribute(
-      "aria-label",
-      mobileQuery.matches ? "Open more information menu" : "Open navigation menu"
-    );
+    menuOpenBtn.setAttribute("aria-label", "Open navigation menu");
   }
   syncMenuButtonLabel();
-  mobileQuery.addEventListener("change", () => {
-    syncMenuButtonLabel();
-    if (!mobileQuery.matches && document.body.classList.contains("view-home")) {
-      requestAnimationFrame(() => scrollString.rebuild());
-    }
-  });
 
-  // Hero "Contact me": smooth-scroll on desktop Home; open Contact page on mobile (no scroll)
-  document.getElementById("hero-contact-btn").addEventListener("click", (e) => {
-    e.preventDefault();
-    if (mobileQuery.matches) {
-      window.location.hash = "#contact";
-      return;
-    }
-    const contactEl = document.getElementById("section-contact");
-    if (document.body.classList.contains("view-home") && contactEl) {
-      contactEl.scrollIntoView({
-        behavior: reducedMotionQuery.matches ? "auto" : "smooth",
-        block: "start",
-      });
+  function scrollToHomeSection(sectionId) {
+    const targetEl = document.getElementById(sectionId);
+    if (!targetEl) return;
+    const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
+    if (document.body.classList.contains("view-home")) {
+      targetEl.scrollIntoView({ behavior, block: "start" });
     } else {
       window.location.hash = "#home";
       setTimeout(() => {
-        contactEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        targetEl.scrollIntoView({ behavior, block: "start" });
       }, 60);
     }
+  }
+
+  // Hero "View Projects" smoothly scrolls to #section-projects on desktop & mobile
+  document.getElementById("hero-projects-btn").addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollToHomeSection("section-projects");
+  });
+
+  // Hero "Contact me" smoothly scrolls to #section-contact on desktop & mobile
+  document.getElementById("hero-contact-btn").addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollToHomeSection("section-contact");
   });
 
   // Footer "Back to top"
@@ -640,7 +660,8 @@
 
       const filtered = repos
         .filter((r) => r && !r.fork && Number(r.size) > 0)
-        .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
+        .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))
+        .slice(0, 4);
 
       if (filtered.length === 0) return;
 
@@ -800,7 +821,7 @@
     }
 
     function onScroll() {
-      if (mobileQuery.matches || !document.body.classList.contains("view-home") || reducedMotionQuery.matches) return;
+      if (!document.body.classList.contains("view-home") || reducedMotionQuery.matches) return;
       targetProgress = computeTargetProgress();
       if (!rafId) {
         rafId = requestAnimationFrame(tick);
@@ -808,7 +829,7 @@
     }
 
     function rebuild() {
-      if (mobileQuery.matches || !document.body.classList.contains("view-home")) return;
+      if (!document.body.classList.contains("view-home")) return;
       const w = Math.max(300, stage.clientWidth);
       const h = Math.max(600, stage.scrollHeight);
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
