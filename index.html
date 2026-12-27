@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul Kr Prusty — AI &amp; ML Student, Data Analyst, Model Builder</title>
+  <meta name="description" content="Portfolio of Rahul Kr Prusty — final-year B.Tech CSE (AI & ML) student at Meghnad Saha Institute of Technology. Data analysis, machine learning, SHAP explainability, and business research projects." />
+  <meta name="author" content="Rahul Kr Prusty" />
+  <meta name="theme-color" content="#001233" />
+
+  <!-- Open Graph / LinkedIn link preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rahul Kr Prusty — AI &amp; ML Student &amp; Data Analyst" />
+  <meta property="og:description" content="I clean the data, train and compare models, and use SHAP to show why a model decides what it does." />
+  <meta property="og:image" content="og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rahul Kr Prusty portfolio preview showing AI, ML, and data analytics theme" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rahul Kr Prusty — AI &amp; ML Student &amp; Data Analyst" />
+  <meta name="twitter:description" content="I clean the data, train and compare models, and use SHAP to show why a model decides what it does." />
+  <meta name="twitter:image" content="og-image.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23001845'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%235fa8f5'%3ERP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Typography: Raleway (headings) + Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="view-home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Non-fixed top bar holding the ☰ Menu button (scrolls away with the page) -->
+  <header class="top-bar" id="top-bar">
+    <button
+      type="button"
+      class="menu-trigger"
+      id="menu-open-btn"
+      aria-label="Open navigation menu"
+      aria-controls="nav-drawer"
+      aria-expanded="false"
+    >
+      <span class="menu-trigger-icon" aria-hidden="true">☰</span>
+      <span>Menu</span>
+    </button>
+    <a class="subpage-home-link" href="#home" id="subpage-home-link">← Full page</a>
+  </header>
+
+  <!-- Dark overlay for sliding menu drawer -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
+
+  <!-- Sliding left navigation panel -->
+  <aside
+    class="nav-drawer"
+    id="nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-name"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
+      <button
+        type="button"
+        class="drawer-close"
+        id="menu-close-btn"
+        aria-label="Close navigation menu"
+      >✕</button>
+    </div>
+
+    <div class="drawer-identity">
+      <div class="avatar" id="drawer-avatar" aria-hidden="true">RP</div>
+      <div>
+        <h2 class="drawer-name" id="drawer-name">Rahul Kr Prusty</h2>
+        <p class="drawer-sub">AI &amp; ML · Data Analytics</p>
+      </div>
+    </div>
+
+    <div class="drawer-socials" aria-label="Profile links">
+      <a
+        class="social-pill"
+        id="drawer-linkedin"
+        href="https://www.linkedin.com/in/rahul-prusty-9b10332a8"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tooltip="LinkedIn"
+        aria-label="LinkedIn"
+      >
+        <span class="social-circle" aria-hidden="true">in</span>
+        <span class="social-touch-label">LinkedIn</span>
+      </a>
+      <a
+        class="social-pill"
+        id="drawer-github"
+        href="https://github.com/rahulprusty167-cpu"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tooltip="GitHub"
+        aria-label="GitHub"
+      >
+        <span class="social-circle" aria-hidden="true">gh</span>
+        <span class="social-touch-label">GitHub</span>
+      </a>
+      <a
+        class="social-pill"
+        id="drawer-email"
+        href="mailto:rahulprusty167@gmail.com"
+        data-tooltip="Email"
+        aria-label="Email"
+      >
+        <span class="social-circle" aria-hidden="true">@</span>
+        <span class="social-touch-label">Email</span>
+      </a>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Main navigation">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#about" data-route="about">About</a>
+      <a href="#skills" data-route="skills">Skills</a>
+      <a href="#resume" data-route="resume">Resume</a>
+      <a href="#projects" data-route="projects">Projects</a>
+      <a href="#contact" data-route="contact">Contact</a>
+    </nav>
+
+    <p class="drawer-foot">Meghnad Saha Institute of Technology · Class of 2027</p>
+  </aside>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO -->
+    <section class="hero" id="section-home" data-section="home" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">B.Tech CSE (AI &amp; ML) · Graduating 2027</p>
+          <h1 class="hero-title" id="hero-title">Rahul Kr Prusty</h1>
+          <p class="hero-typing-row">
+            <span class="typing-text" id="typing-text" aria-live="off">AI and ML student</span>
+            <span class="typing-caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-lead" id="hero-lead">
+            I clean the data, train and compare models, and use SHAP to show why a model decides what it does.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-download-btn" href="resume.pdf" download="Rahul_Kr_Prusty_Resume.pdf">
+              Download resume
+            </a>
+            <a class="btn btn-outline-light" id="hero-github-btn" href="https://github.com/rahulprusty167-cpu" target="_blank" rel="noopener noreferrer">
+              See my GitHub
+            </a>
+            <a class="btn btn-ghost-light" id="hero-contact-btn" href="#contact">
+              Contact me
+            </a>
+          </div>
+        </div>
+
+        <!-- Original illustration: sun, soft hills, rising bar chart + trend line, slowly floating neural network -->
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-svg" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#5fa8f5" stop-opacity="0.45" />
+                <stop offset="55%" stop-color="#0466c8" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#001845" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="sunDisc" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a8d3ff" />
+                <stop offset="100%" stop-color="#5fa8f5" />
+              </linearGradient>
+              <linearGradient id="barGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5fa8f5" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#0353a4" stop-opacity="0.55" />
+              </linearGradient>
+              <linearGradient id="barGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7ebcff" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#0466c8" stop-opacity="0.65" />
+              </linearGradient>
+              <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#023e7d" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#001845" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#002855" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#001233" stop-opacity="0.98" />
+              </linearGradient>
+              <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0353a4" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#001233" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft atmospheric sun -->
+            <circle cx="408" cy="148" r="118" fill="url(#sunGlow)" />
+            <circle cx="408" cy="148" r="46" fill="url(#sunDisc)" opacity="0.9" />
+            <circle cx="408" cy="148" r="58" stroke="#979dac" stroke-opacity="0.22" stroke-width="1.2" />
+
+            <!-- Subtle horizon grid lines behind chart -->
+            <g stroke="#5fa8f5" stroke-opacity="0.12" stroke-width="1">
+              <line x1="86" y1="216" x2="494" y2="216" />
+              <line x1="86" y1="256" x2="494" y2="256" />
+              <line x1="86" y1="296" x2="494" y2="296" />
+              <line x1="86" y1="336" x2="494" y2="336" />
+            </g>
+
+            <!-- Soft distant hills -->
+            <path d="M0 326 Q110 250 232 296 T462 276 Q516 266 560 288 L560 440 L0 440 Z" fill="url(#hillBack)" />
+            <path d="M0 356 Q142 296 290 342 T560 322 L560 440 L0 440 Z" fill="url(#hillMid)" />
+
+            <!-- Rising bar chart -->
+            <g class="chart-bars">
+              <rect x="116" y="294" width="38" height="72" rx="6" fill="url(#barGrad1)" opacity="0.8" />
+              <rect x="176" y="270" width="38" height="96" rx="6" fill="url(#barGrad1)" opacity="0.84" />
+              <rect x="236" y="242" width="38" height="124" rx="6" fill="url(#barGrad1)" opacity="0.88" />
+              <rect x="296" y="218" width="38" height="148" rx="6" fill="url(#barGrad2)" opacity="0.92" />
+              <rect x="356" y="188" width="38" height="178" rx="6" fill="url(#barGrad2)" opacity="0.96" />
+              <rect x="416" y="156" width="38" height="210" rx="6" fill="url(#barGrad2)" />
+            </g>
+
+            <!-- Baseline & trend line -->
+            <line x1="92" y1="366" x2="482" y2="366" stroke="#979dac" stroke-opacity="0.35" stroke-width="1.5" />
+            <path
+              d="M135 276 L195 252 L255 224 L315 200 L375 168 L435 134"
+              stroke="#dbeafe"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <g fill="#001845" stroke="#dbeafe" stroke-width="2.5">
+              <circle cx="135" cy="276" r="5" />
+              <circle cx="195" cy="252" r="5" />
+              <circle cx="255" cy="224" r="5" />
+              <circle cx="315" cy="200" r="5" />
+              <circle cx="375" cy="168" r="5" />
+              <circle cx="435" cy="134" r="6" fill="#5fa8f5" />
+            </g>
+
+            <!-- Floating neural network cluster -->
+            <g class="nn-float">
+              <g stroke="#97c8ff" stroke-opacity="0.52" stroke-width="1.4">
+                <!-- Input -> Hidden -->
+                <line x1="108" y1="88" x2="188" y2="62" />
+                <line x1="108" y1="88" x2="188" y2="114" />
+                <line x1="108" y1="88" x2="188" y2="164" />
+                <line x1="108" y1="142" x2="188" y2="62" />
+                <line x1="108" y1="142" x2="188" y2="114" />
+                <line x1="108" y1="142" x2="188" y2="164" />
+                <!-- Hidden -> Output -->
+                <line x1="188" y1="62" x2="266" y2="88" />
+                <line x1="188" y1="62" x2="266" y2="140" />
+                <line x1="188" y1="114" x2="266" y2="88" />
+                <line x1="188" y1="114" x2="266" y2="140" />
+                <line x1="188" y1="164" x2="266" y2="140" />
+                <line x1="188" y1="164" x2="266" y2="88" />
+              </g>
+              <!-- Nodes -->
+              <circle cx="108" cy="88" r="7" fill="#5fa8f5" />
+              <circle cx="108" cy="142" r="7" fill="#5fa8f5" />
+              <circle cx="188" cy="62" r="7.5" fill="#cfe6ff" />
+              <circle cx="188" cy="114" r="7.5" fill="#5fa8f5" />
+              <circle cx="188" cy="164" r="7.5" fill="#cfe6ff" />
+              <circle cx="266" cy="88" r="8" fill="#5fa8f5" />
+              <circle cx="266" cy="140" r="8" fill="#97c8ff" />
+            </g>
+
+            <!-- Soft foreground hill overlapping base cleanly -->
+            <path d="M0 378 Q128 340 278 378 T560 364 L560 440 L0 440 Z" fill="url(#hillFront)" />
+            <path d="M0 402 Q170 366 340 402 T560 390 L560 440 L0 440 Z" fill="#001233" opacity="0.65" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-content wrapper holds the winding Home-only scroll string behind sections 2–6 -->
+    <div class="sections-stage" id="sections-stage">
+      <div class="scroll-string-layer" id="scroll-string-layer" aria-hidden="true">
+        <svg class="scroll-string-svg" id="scroll-string-svg" preserveAspectRatio="none">
+          <defs>
+            <filter id="impulseGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Static faint track shown under reduced motion OR scrolled-past track -->
+          <path id="scroll-track-path" class="scroll-track-path" fill="none" stroke-linecap="round" />
+          <!-- Layered micro-segments along arc length form the trailing bright fading impulse (no dot, no undrawn guide) -->
+          <g id="scroll-impulse-group" filter="url(#impulseGlow)"></g>
+        </svg>
+      </div>
+
+      <!-- SECTION 2: ABOUT -->
+      <section class="band band-a" id="section-about" data-section="about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="about-layout" id="about-mount"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SKILLS -->
+      <section class="band band-b" id="section-skills" data-section="skills" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-head" id="skills-head"></div>
+          <div class="skills-grid" id="skills-mount"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: RESUME -->
+      <section class="band band-a" id="section-resume" data-section="resume" aria-labelledby="resume-heading">
+        <div class="container">
+          <div class="section-head" id="resume-head"></div>
+          <div class="resume-layout" id="resume-mount"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PROJECTS -->
+      <section class="band band-b" id="section-projects" data-section="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-head" id="projects-head"></div>
+          <div class="projects-grid" id="projects-mount"></div>
+
+          <div class="github-feed" id="github-feed">
+            <div class="github-feed-head">
+              <h3 class="github-feed-title">Latest on GitHub</h3>
+              <a
+                class="text-link github-browse-link"
+                id="github-browse-link"
+                href="https://github.com/rahulprusty167-cpu"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Browse all my code →</a>
+            </div>
+            <div class="github-repos-list" id="github-repos-list" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: CONTACT -->
+      <section class="band band-a" id="section-contact" data-section="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-layout" id="contact-mount"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy">© 2026 Rahul Kr Prusty</p>
+      <a class="footer-top-link" href="#home" id="footer-top-link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Accessible Modal Popup for Skills & Projects -->
+  <div class="modal-backdrop" id="detail-modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      id="detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-summary"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <p class="modal-eyebrow" id="modal-eyebrow"></p>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close popup">✕</button>
+      </div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-summary" id="modal-summary"></p>
+      <p class="modal-body" id="modal-body" hidden></p>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-links" id="modal-links" hidden></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
