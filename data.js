@@ -1,16 +1,7 @@
-/* ==========================================================================
-   EDITABLE PORTFOLIO DATA BLOCK
-   Update your personal details, skills, timeline, and projects here.
-   Keep phone numbers and CGPA/marks OUT of this file (phone stays inside
-   resume.pdf / resume-preview.png only).
-   ========================================================================== */
-
 window.PORTFOLIO_DATA = {
   profile: {
     name: "Rahul Kr Prusty",
     initials: "RP",
-    // Optional: set to a relative path like "profile.jpg" if you add a photo.
-    // Leave empty ("") to show your initials ("RP") in the menu panel.
     photoUrl: "",
     photoAlt: "Portrait of Rahul Kr Prusty",
 
@@ -21,7 +12,7 @@ window.PORTFOLIO_DATA = {
       "BI & Dashboard Developer",
     ],
     heroLead:
-      "B.Tech CSE (AI & ML) undergraduate building predictive machine learning systems, explainable analytics models, and interactive dashboards. Experienced in Business Analytics (Power BI), time-series forecasting, and deploying end-to-end Python web apps.",
+      "B.Tech CSE (AI & ML) undergraduate building predictive machine learning systems, explainable analytics models, and interactive dashboards. Focused on Python, SQL, Power BI, time-series forecasting, and deploying end-to-end web apps.",
 
     email: "rahulprusty167@gmail.com",
     linkedinUrl: "https://www.linkedin.com/in/rahul-prusty-9b10332a8",
@@ -42,133 +33,83 @@ window.PORTFOLIO_DATA = {
 
   about: {
     eyebrow: "About",
-    heading: "Practical ML, clear analysis, honest work.",
+    heading: "Practical ML, clear analysis, shipped work.",
     paragraphs: [
-      "I am a final-year Computer Science and Engineering undergraduate specializing in AI and ML at Meghnad Saha Institute of Technology (7th semester, graduating in 2027).",
-      "I enjoy turning messy datasets into readable findings and interpretable models—whether that means comparing classification algorithms, explaining predictions with SHAP, or mapping demand trends with spreadsheets and BI tools.",
-      "Alongside technical roles in data science, machine learning, and analytics, I am also comfortable working on business-facing research, reporting, and cross-functional coordination. I am looking for an internship or entry-level role where I can learn on the job and contribute early.",
+      "I focus on turning messy datasets into interpretable models and decision-ready dashboards—from forecasting substation load stress and explaining churn drivers with SHAP to building KPI views in Power BI.",
+      "I'm open to internships and entry-level roles in Machine Learning, Data Analytics, and Business/Product Analytics where I can ship measurable work early.",
     ],
     facts: [
       {
-        label: "Studying",
-        value: "B.Tech in Computer Science & Engineering (AI & ML specialization)",
+        label: "Education",
+        value: "B.Tech CSE (AI & ML), MSIT · Class of 2027",
       },
       {
-        label: "College",
-        value: "Meghnad Saha Institute of Technology",
-      },
-      {
-        label: "Graduating",
-        value: "2027 (currently in 7th semester)",
-      },
-      {
-        label: "Looking for",
-        value: "An internship or entry-level role where I can learn on the job and contribute early",
+        label: "Focus",
+        value: "ML Modeling, Data Analytics, BI & Product Strategy",
       },
       {
         label: "Languages",
-        value: "English (full professional), Bengali (fluent), Hindi (fluent)",
-      },
-      {
-        label: "Email",
-        value: "rahulprusty167@gmail.com",
-        href: "mailto:rahulprusty167@gmail.com",
+        value: "English, Bengali, Hindi",
       },
     ],
   },
 
   skills: {
     eyebrow: "Skills",
-    heading: "What I work with",
-    intro:
-      "Grouped by how I actually use them. Select any block to view the full list of skills.",
+    heading: "Technical stack",
+    intro: "Core tools and methods used across my projects.",
     groups: [
       {
-        id: "data-analysis",
-        title: "Data analysis",
-        summary: "Turning raw datasets into clear, structured observations.",
+        id: "ml-modeling",
+        title: "Machine Learning & Modeling",
+        summary: "Building, evaluating, and explaining predictive models.",
         layout: "wide",
         items: [
-          "Data cleaning",
-          "Exploratory analysis",
-          "Trend analysis",
-          "Pattern finding",
-          "Data interpretation",
+          "Scikit-learn",
+          "XGBoost",
+          "SHAP Explainability",
+          "Time-Series Forecasting",
+          "SMOTE & Imbalanced Data",
+          "Model Evaluation",
         ],
       },
       {
-        id: "ml-statistics",
-        title: "Machine learning and statistics",
-        summary: "Training, comparing, and explaining predictive models.",
+        id: "data-bi",
+        title: "Data Analysis & BI",
+        summary: "Cleaning raw datasets and translating trends into KPIs.",
         layout: "wide",
         items: [
-          "Logistic Regression",
-          "Random Forest",
-          "Model evaluation",
-          "SHAP",
-          "Descriptive statistics",
-        ],
-      },
-      {
-        id: "programming-databases",
-        title: "Programming and databases",
-        summary: "Core languages and libraries for analysis workflows.",
-        layout: "five",
-        items: ["Python", "Pandas", "NumPy", "Basic SQL"],
-      },
-      {
-        id: "reporting-office",
-        title: "Reporting and office tools",
-        summary: "Dashboards, spreadsheets, documents, and decks.",
-        layout: "seven",
-        items: [
+          "Python",
+          "Pandas & NumPy",
+          "SQL",
           "Power BI",
           "MS Excel",
-          "Google Sheets",
-          "Google Docs",
-          "MS PowerPoint",
-          "Google Slides",
-          "MS Word",
+          "Exploratory Data Analysis",
         ],
       },
       {
-        id: "business-research",
-        title: "Business and research",
-        summary: "Structured research and framing problems clearly.",
+        id: "deployment-engineering",
+        title: "Apps & Deployment",
+        summary: "Packaging models into interactive web interfaces.",
         layout: "compact",
         items: [
-          "Market research",
-          "Online research",
-          "Data collection",
-          "Business analysis",
-          "Problem solving",
-          "Analytical thinking",
-          "Organizing information",
-          "Attention to detail",
+          "Streamlit",
+          "RAG Pipelines",
+          "Hugging Face Spaces",
+          "Git & GitHub",
+          "JavaScript",
         ],
       },
       {
-        id: "communication-teamwork",
-        title: "Communication and teamwork",
-        summary: "Sharing findings plainly and keeping teams aligned.",
+        id: "business-analytics",
+        title: "Business & Product Analytics",
+        summary: "Connecting technical outputs to business decisions.",
         layout: "compact",
         items: [
-          "Verbal and written communication",
-          "Presentation",
-          "Team coordination",
-          "Professional interaction",
-        ],
-      },
-      {
-        id: "professional-skills",
-        title: "Professional skills",
-        summary: "Day-to-day habits that keep work steady and reliable.",
-        layout: "compact",
-        items: [
-          "Time management",
-          "Adaptability",
-          "Independent learning",
-          "Responsibility",
+          "KPI Tracking",
+          "Business Analysis",
+          "Market Research",
+          "Stakeholder Reporting",
         ],
       },
     ],
@@ -176,52 +117,26 @@ window.PORTFOLIO_DATA = {
 
   resume: {
     eyebrow: "Resume",
-    heading: "Technical resume & background",
-    intro:
-      "One focused resume covering my machine learning projects, data analysis tools, experience, education, and certificates.",
-    experience: [
-      {
-        period: "Internship",
-        title: "Business Analytics Intern",
-        organization: "",
-        note: "Data analysis, KPI tracking, and interactive dashboarding using Power BI.",
-      },
-    ],
+    heading: "Resume & background",
+    intro: "Download the full PDF or scan the highlights below.",
     education: [
       {
-        period: "Expected 2027",
-        title: "B.Tech in Computer Science and Engineering (AI & ML)",
-        organization: "Meghnad Saha Institute of Technology",
-        note: "Currently in 7th semester",
-      },
-      {
-        period: "2023",
-        title: "ISC (Science)",
-        organization: "Higher Secondary",
-        note: "Completed",
-      },
-      {
-        period: "2021",
-        title: "Class 10",
-        organization: "Secondary School",
-        note: "Completed",
+        period: "2023 – 2027",
+        title: "B.Tech in Computer Science & Engineering (AI & ML)",
+        organization: "Meghnad Saha Institute of Technology (MAKAUT)",
+        note: "Final year",
       },
     ],
     certifications: [
       {
-        type: "Internship certificate",
-        title: "Business Analytics Internship",
-        detail: "Internship certificate",
-      },
-      {
-        type: "Participation certificate",
+        type: "Hackathon",
         title: "Smart India Hackathon",
-        detail: "Participation certificate",
+        detail: "Participant",
       },
       {
-        type: "Participation certificate",
+        type: "Hackathon",
         title: "SAP Hackathon",
-        detail: "Participation certificate",
+        detail: "Participant",
       },
     ],
   },
@@ -230,18 +145,18 @@ window.PORTFOLIO_DATA = {
     eyebrow: "Projects",
     heading: "Selected work",
     intro:
-      "Selected machine learning, forecasting, and analytics work. Click any card for the architecture, tools, and live links.",
+      "Click any card for the architecture, tools, and live links.",
     items: [
       {
         id: "substation-load-risk",
         index: "01",
         tag: "Time series & forecasting",
-        status: "Ongoing",
-        title: "Weather forecasting and substation load risk",
+        status: "",
+        title: "BengalGrid AI — Substation load risk",
         summary:
-          "Forecasting substation demand from monthly Power System Parameter data and classifying transformer load stress.",
+          "Forecasts substation electricity demand from monthly Power System Parameter data and classifies transformer thermal overload risk.",
         description:
-          "Used monthly Power System Parameter data to study electricity demand patterns, forecast substation load, and classify load stress by comparing predicted demand against transformer capacity. Built out as BengalGrid AI with an interactive web dashboard exploring thermal overload risk across substations.",
+          "Used monthly Power System Parameter data to model electricity demand, forecast substation load, and classify overload stress against transformer capacity. Built as an interactive web dashboard with XGBoost and SHAP explainability.",
         tools: ["XGBoost", "SHAP", "JavaScript", "Forecasting"],
         featured: true,
         links: [
@@ -262,9 +177,9 @@ window.PORTFOLIO_DATA = {
         status: "",
         title: "Heart disease prediction app",
         summary:
-          "A Streamlit web app wrapping a trained ML classification model, deployed publicly on Hugging Face Spaces.",
+          "End-to-end Streamlit web app wrapping a trained clinical classification model, deployed publicly on Hugging Face Spaces.",
         description:
-          "Built an end-to-end machine learning web application that takes patient clinical indicators and estimates heart disease risk through a clean Streamlit interface. Deployed publicly on Hugging Face Spaces so anyone can test the model directly in the browser.",
+          "Takes patient clinical indicators and estimates heart disease risk through a Streamlit interface, deployed on Hugging Face Spaces for instant browser testing.",
         tools: ["Python", "Scikit-learn", "Streamlit", "Hugging Face Spaces"],
         featured: true,
         links: [
@@ -285,9 +200,9 @@ window.PORTFOLIO_DATA = {
         status: "",
         title: "Telco customer churn prediction",
         summary:
-          "Benchmarked Logistic Regression, Random Forest, and XGBoost with SMOTE (72% churn recall with Random Forest) and SHAP explainability.",
+          "Benchmarked Logistic Regression, Random Forest, and XGBoost with SMOTE (72% churn recall) and SHAP feature explainability.",
         description:
-          "Analysed customer data to uncover the patterns behind why telecom subscribers leave. Built and compared Logistic Regression, Random Forest, and XGBoost models, addressed class imbalance with SMOTE (achieving 72% churn recall with Random Forest), and applied SHAP to explain individual and overall predictions so retention actions can be targeted clearly.",
+          "Analysed telecom subscriber churn, handled class imbalance with SMOTE (72% churn recall with Random Forest), and applied SHAP to surface individual and global retention drivers.",
         tools: ["Python", "Pandas", "SHAP", "SMOTE"],
         featured: false,
         links: [
@@ -304,9 +219,9 @@ window.PORTFOLIO_DATA = {
         status: "",
         title: "MAKAUT study helper",
         summary:
-          "A study assistant for MAKAUT students combining SQL-backed structured lookups with a Streamlit interface after iterating on an earlier RAG pipeline.",
+          "Academic query assistant combining SQL-backed structured lookups with Streamlit after iterating on an earlier RAG prototype.",
         description:
-          "Built a study assistant tailored for MAKAUT students to organize and query academic material cleanly. After diagnosing retrieval inconsistencies in an earlier RAG prototype, restructured the lookup layer on top of a SQL database with a Streamlit interface for dependable, faster answers.",
+          "Built a study assistant for MAKAUT students to query syllabus and exam material. After diagnosing retrieval inconsistencies in an initial RAG prototype, moved core lookups to a structured SQL layer behind a Streamlit UI for faster, reliable answers.",
         tools: ["SQL", "RAG", "Streamlit", "Python"],
         featured: false,
         links: [],
@@ -318,7 +233,7 @@ window.PORTFOLIO_DATA = {
     eyebrow: "Contact",
     heading: "Let's connect",
     intro:
-      "I am open to internships and entry-level roles in data science, machine learning, analytics, and business or management-track teams. Reach out directly through any link below.",
+      "Open to internships and entry-level roles in ML, Data Analytics, and Business Analytics.",
     links: [
       {
         label: "Email",
